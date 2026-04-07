@@ -1,0 +1,25 @@
+﻿@using LibraryManagementSystem.ViewModel
+@model BorrowVM
+
+<form method="post">
+
+    <select asp-for="BookId">
+        @foreach (var b in Model.Books)
+        {
+            <option value="@b.BookId">@b.Title (@b.AvailableCopies)</option>
+        }
+    </select>
+
+    <select asp-for="MemberId">
+        @foreach (var m in Model.Members)
+        {
+            <option value="@m.MemberId">@m.Name</option>
+        }
+    </select>
+
+    <label>Return Date:</label>
+    <input asp-for="ExpectedReturnDate" type="date" />
+
+    <button>Borrow</button>
+
+</form>

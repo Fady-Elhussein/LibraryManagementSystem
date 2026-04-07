@@ -1,0 +1,15 @@
+﻿@model Member
+
+<form method="post">
+
+    <input type="hidden" asp-for="MemberId" />
+
+    <label>Name:</label>
+    <input asp-for="Name" />
+
+    <label>Email:</label>
+    <input asp-for="Email" />
+
+    <button type="submit">Update</button>
+
+</form>

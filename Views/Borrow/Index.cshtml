@@ -1,0 +1,52 @@
+﻿@model List<Borrow>
+
+<h2>Borrow Records</h2>
+
+<a href="/Borrow/Create">➕ Borrow</a>
+
+<form method="get">
+    <select name="status">
+        <option value="">All</option>
+        <option value="Borrowed">Borrowed</option>
+        <option value="Returned">Returned</option>
+    </select>
+    <button>Filter</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Status</th>
+        <th>Borrow Date</th>
+        <th>Expected Return</th>
+        <th>Return</th>
+        <th>Edit</th>
+    </tr>
+
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Book.Title</td>
+            <td>@b.Member.Name</td>
+            <td>@b.Status</td>
+            <td>@b.BorrowDate</td>
+            <td>@b.ReturnDate</td>
+
+            <td>
+                @if (b.Status == "Borrowed")
+                {
+                    <a href="/Borrow/Return/@b.BorrowId">Return</a>
+                }
+            </td>
+
+            <td>
+                <a href="/Borrow/Edit/@b.BorrowId">Edit Date</a>
+            </td>
+
+            <td>
+                <a href="/Borrow/Delete/@b.BorrowId">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

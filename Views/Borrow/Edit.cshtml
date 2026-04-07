@@ -1,0 +1,12 @@
+﻿@model Borrow
+
+<form method="post">
+
+    <input type="hidden" asp-for="BorrowId" />
+
+    <label>Expected Return Date:</label>
+    <input asp-for="ReturnDate" type="date" />
+
+    <button>Update</button>
+
+</form>

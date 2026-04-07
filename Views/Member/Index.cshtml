@@ -1,0 +1,48 @@
+﻿@model List<Member>
+
+
+    <table class="table">
+    <tr>
+        <td>Name</td>
+        <td>Email</td>
+        <td>Action</td>
+    </tr>
+    @foreach (var m in Model)
+    {
+        <tr>
+
+            <td>@m.Name</td>
+            <td> @m.Email</td>
+            <td><a href="/Member/Edit/@m.MemberId">Edite </a></td>
+            <td><a href="/Member/Delete/@m.MemberId">Delete </a></td>
+            
+
+        </tr>
+    }
+   
+</table>
+
+
+@* <h2>Members</h2>
+
+<a href="/Member/Create">➕ Add Member</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@m.Name</td>
+            <td>@m.Email</td>
+        </tr>
+        <td>
+            <a href="/Member/Edit/@m.MemberId">Edit</a> |
+            <a href="/Member/Delete/@m.MemberId">Delete</a>
+        </td>
+    }
+    
+</table> *@

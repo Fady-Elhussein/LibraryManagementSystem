@@ -1,0 +1,27 @@
+﻿@model List<Book>
+
+<h2>Books</h2>
+
+<a href="/Book/Create">➕ Add Book</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Copies</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.AvailableCopies</td>
+            <td>
+                <a href="/Book/Edit/@b.BookId">Edit</a> |
+                <a href="/Book/Delete/@b.BookId">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
